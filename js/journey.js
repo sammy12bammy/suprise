@@ -41,6 +41,8 @@ export function buildKeyframes({ aspect, focusYaw, arcMid, italy, tile, moon, pl
 
   const k = [
     // ── Space ───────────────────────────────────────────────────────────
+    // Intro: looking straight up into the night sky. Nothing but stars.
+    { at: ['intro', 0], world: 'space', pos: [0, -1.4, 10.5], look: [-3, 17, -4], fov: 55, focus: 0, fit: 0, rest: true },
     { at: ['hero', 0], world: 'space', pos: [0, -1.4, 10.5], look: [0, 10.2, -2], fov: 55, focus: 0, fit: 0, rest: true },
     { at: ['hero', 1], world: 'space', pos: [0, 0.2, 8.2], look: [0, 2.2, 0], fov: 52, focus: 0.15, fit: 0.3 },
     { at: ['flight', 0.16], world: 'space', pos: add(arcLook, scale(viewDir, 4.6)), look: arcLook, fov: 50, focus: 1, fit: 1 },
@@ -70,10 +72,27 @@ export function buildKeyframes({ aspect, focusYaw, arcMid, italy, tile, moon, pl
     // ── Moon ─────────────────────────────────────────────────────────────
     { at: ['moon', 0.3], world: 'italy', pos: moonCam, look: moonLook, fov: 50, fit: 0, rest: true },
     { at: ['moon', 0.85], world: 'italy', pos: add(moonCam, [0.3, 0.4, 0.3]), look: add(moonLook, [0.6, 0.3, 0]), fov: 50, fit: 0 },
-    // ── Terminal: drift up into the sky ─────────────────────────────────
-    { at: ['log', 0.3], world: 'italy', pos: add(c, [-0.2, 3.4, 9.6]), look: add(c, [-9, 17, -30]), fov: 52, fit: 0, rest: true },
     // ── Finale: back down over her cities, sky above for fireworks ─────
     { at: ['finale', 0.25], world: 'italy', pos: add(c, [0.4, 3.2, 10.8]), look: add(c, [0, portrait ? 7.2 : 4.6, -8]), fov: 52, fit: 0.25, rest: true },
+    { at: ['finale', 1], world: 'italy', pos: add(c, [0.4, 3.2, 10.8]), look: add(c, [0, portrait ? 7.2 : 4.6, -8]), fov: 52, fit: 0.25 },
+    // ── Homebound: zoom out of Italy, back to the planet, plane flying home ──
+    { at: ['home', 0.02], world: 'italy', pos: add(c, [0.3, 15, 6]), look: c, fov: 50, fit: 0.3 },
+    {
+      at: ['home', 0.16],
+      world: 'space',
+      pos: scale(norm(add(ita, [0, 0.12, 0.1])), 1.3),
+      look: scale(ita, 0.3),
+      fov: 46,
+      focus: 1,
+      fit: 0,
+      veil: [
+        ['home', 0.04],
+        ['home', 0.32],
+      ],
+    },
+    { at: ['home', 0.48], world: 'space', pos: arcCam, look: arcLook, fov: 48, focus: 1, fit: 1, rest: true },
+    // …then glide in close to the little plane and stay there to the end of the page.
+    { at: ['home', 0.85], world: 'space', pos: add(pln, scale(viewDir, 1.1)), look: add(pln, [0, portrait ? -0.12 : -0.05, 0]), fov: 46, focus: 1, fit: 0.4 },
   ];
 
   return k.map((f) => adapt(f, aspect));

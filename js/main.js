@@ -1,4 +1,4 @@
-// Bootstrap. Everything text-based (countdown, clocks, terminal, notes, finale)
+// Bootstrap. Everything text-based (countdown, clocks, notes, finale)
 // starts first and works on its own. The 3D world is loaded afterwards with a
 // dynamic import; if WebGL is missing or anything fails, the page stays a
 // styled text page (html.no-webgl).
@@ -13,11 +13,11 @@ import { Chapters } from './scroll.js';
 import { initCountdown } from './ui/countdown.js';
 import { initFlight } from './ui/flight.js';
 import { initClocks } from './ui/clocks.js';
-import { initTerminal } from './ui/terminal.js';
 import { initLandmarks } from './ui/landmarks.js';
 import { initFinale } from './ui/finale.js';
 
 const root = document.documentElement;
+root.classList.add('booted'); // tells index.html the modules loaded (see the file:// notice)
 const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 const isReduced = () => reducedMQ.matches;
 const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -38,16 +38,16 @@ initCountdown();
 initFlight();
 initClocks();
 initLandmarks();
-initTerminal({ reduced: isReduced });
 initFinale({ reduced: isReduced, hasWebGL: () => hasGL });
 
 // ── 3. Chapters / scroll (also drives reveals when there's no WebGL) ───────
 const chapters = new Chapters(document.querySelectorAll('.chapter'));
 chapters.onChange((id) => emit('chapter', { id }));
-const hint = document.getElementById('scroll-hint');
+const hints = [...document.querySelectorAll('.scroll-hint[data-hint-for]')];
 function onScrollFrame() {
   chapters.update(window.scrollY);
-  hint?.classList.toggle('is-faded', chapters.raw('hero') > 0.12 && !hint.classList.contains('is-alert'));
+  // A hint fades once you start scrolling its section (unless it's the "unlocked" alert).
+  for (const h of hints) h.classList.toggle('is-faded', chapters.raw(h.dataset.hintFor) > 0.12 && !h.classList.contains('is-alert'));
 }
 let scrollQueued = false;
 window.addEventListener(

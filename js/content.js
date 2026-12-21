@@ -15,17 +15,21 @@ export const META = {
   description: 'A highly scientific countdown.',
 };
 
+// ── 0. Intro: just the night sky and a hello ───────────────────────────────
+export const INTRO = {
+  title: 'Hi {her}!', // {her} comes from HER_NAME in config.js
+  scrollHint: "Keep scrolling", // SAMPLE
+};
+
 // ── 1. Hero / countdown ─────────────────────────────────────────────────────
 export const HERO = {
-  eyebrow: 'A highly scientific countdown, commissioned by one (1) boyfriend.', // SAMPLE
-  title: 'Estimated time until I can steal your fries in person.', // SAMPLE
+  title: 'Estimated time until the great reunite', // SAMPLE
   units: { days: 'days', hours: 'hours', minutes: 'min', seconds: 'sec' },
   when: '{date} · {romeTime} in Rome · {boulderTime} in Boulder',
   // Swapped in as the deadline approaches:
-  finalDay: 'Final day. Please remain calm. I am not remaining calm.', // SAMPLE
-  finalHour: 'Final hour. Pretend you are not refreshing this page.', // SAMPLE
-  arrived: "It's today. Buffering complete.", // SAMPLE
-  scrollHint: "Keep scrolling. It won't make the time go faster, but I tried.", // SAMPLE
+  finalDay: 'Final day. Whoop Whoop!.', // SAMPLE
+  finalHour: 'Final hour.', // SAMPLE
+  arrived: "Today!", // SAMPLE
   scrollHintArrived: 'Something just unlocked at the bottom of this page ↓', // SAMPLE
 };
 
@@ -33,8 +37,10 @@ export const HERO = {
 export const FLIGHT = {
   // {pct} {km} {mi}
   pct: '{pct}% of the way there',
+  // Under the tracker in the last section. {start} {end} {from} {to}
+  dates: 'Left Boulder {start} · lands in {to} {end}',
   toGo: '≈ {km} km ({mi} mi) to go',
-  toGoClose: '≈ {m} m ({ft} ft) to go. I can practically see you.', // SAMPLE (last kilometre)
+  toGoClose: '≈ {m} m ({ft} ft) to go. Almost Almost', // SAMPLE (last kilometre)
   // Status lines by progress. `upTo` is the progress fraction (0..1) where each stops applying.
   status: [
     { upTo: 0, text: 'Status: at the gate. Pretending to read a book.' }, // SAMPLE (before PLANE_START)
@@ -67,7 +73,7 @@ export const LANDMARKS = [
     name: 'Colosseum',
     place: 'Rome',
     // TODO: replace with a real memory, a plan for when I visit, or something sweet.
-    note: 'They built this in about eight years with no Stack Overflow. We just have to survive {days} more days. We can do that.', // SAMPLE
+    note: 'They built this in about eight years with no Stack Overflow. We just have to survive {days} more days.', // SAMPLE
   },
   {
     id: 'duomo',
@@ -87,7 +93,7 @@ export const LANDMARKS = [
 
 // ── 4. Same moon, two clocks ────────────────────────────────────────────────
 export const MOON = {
-  eyebrow: 'Same moon, two clocks',
+  eyebrow: 'Claude Added this and its kinda cool',
   title: "We're under the same moon.", // SAMPLE
   meLabel: 'Me',
   youLabel: 'You',
@@ -147,12 +153,10 @@ export const DONE_COMMIT = {
 // ── 6. Finale ───────────────────────────────────────────────────────────────
 export const FINALE = {
   before: {
-    eyebrow: '$ git checkout reunion',
-    error: "error: pathspec 'reunion' did not match any file(s) known to git (yet)",
-    title: 'Nothing to see here yet.', // SAMPLE
-    body: "Go away. (Come back later. Don't go away.)", // SAMPLE
+    title: 'Nothing to see here yet...', // SAMPLE
+    body: "Go away. ", // SAMPLE
     // {date} {romeTime} {days}
-    meta: 'Unlocks {date} at {romeTime} Rome time. I checked the code. Twice.', // SAMPLE
+    meta: 'Unlocks {date} at {romeTime} Rome time.', // SAMPLE
   },
   after: {
     eyebrow: "Switched to branch 'reunion'",
@@ -160,8 +164,7 @@ export const FINALE = {
     title: 'Hi. You made it to the end.', // SAMPLE
     message: [
       'If you are reading this, the countdown hit zero, which means I am either standing next to you or sprinting through an airport. Either way: hi.', // SAMPLE
-      'I missed you for every single one of those {totalDays} days. Not in a sad way. In a "saving everything up" way.', // SAMPLE
-      'Now please put your phone down. I am right here.', // SAMPLE
+      'I missed you for every single one of those {totalDays} days. Not in a sad way. In a "saving everything up" way.', // SAMPLE, // SAMPLE
     ],
     signoff: '— {his}',
   },

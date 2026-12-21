@@ -373,14 +373,14 @@ export async function startWorld({ canvas, chapters, isReduced, mobile, finePoin
       globe.update({ dt, motion, focus: cur.focus, focusYaw: geometryForPath.focusYaw, draw, progress });
       // The plane appears once the arc has drawn past it (and stays when landed).
       plane.update({ progress, time, motion, visible: draw >= Math.min(0.999, Math.max(0.02, progress)) });
-      updateLabels(cur.focus > 0.6 && chapters.active === 'flight', W, H);
+      updateLabels(cur.focus > 0.6 && (chapters.active === 'flight' || chapters.active === 'home'), W, H);
     } else {
       updateLabels(false, W, H);
       italy.update({ dt, time, motion });
       moon.update({ camera });
     }
     if (celebrating && motion) {
-      if (chapters.active === 'finale' && remainingMs() <= 0) fireworks.ambient();
+      if ((chapters.active === 'finale' || chapters.active === 'home') && remainingMs() <= 0) fireworks.ambient();
     }
     fireworks.update({ dt, camera });
 

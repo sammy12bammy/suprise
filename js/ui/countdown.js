@@ -14,8 +14,6 @@ export function initCountdown() {
   if (!root) return;
   const nums = Object.fromEntries([...root.querySelectorAll('[data-unit]')].map((el) => [el.dataset.unit, el]));
   const under = document.getElementById('hero-under');
-  const hint = document.getElementById('scroll-hint');
-  const hintText = hint?.querySelector('[data-copy]');
   let stage = '';
   let lastLabel = '';
 
@@ -52,10 +50,13 @@ export function initCountdown() {
     }
   });
 
+  // Every scroll hint (intro + hero) turns into "something unlocked" at zero.
   on('zero', () => {
-    if (!hint || !hintText) return;
-    hintText.textContent = HERO.scrollHintArrived;
-    hint.classList.add('is-alert');
+    for (const h of document.querySelectorAll('.scroll-hint')) {
+      const text = h.querySelector('[data-copy]');
+      if (text) text.textContent = HERO.scrollHintArrived;
+      h.classList.add('is-alert');
+    }
   });
 
   return { targetMs: TARGET_MS };

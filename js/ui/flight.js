@@ -1,9 +1,10 @@
-// The flight readout: % of the way there, km to go, funny status line.
+// The flight tracker (last section): % of the way there + a progress track.
 // Uses the same `progress` value that positions the 3D plane, so they always agree.
+// Any element that isn't on the page (km to go, status, footnote) is simply skipped.
 
 import { CONFIG } from '../config.js';
 import { FLIGHT } from '../content.js';
-import { ROUTE } from '../lib/time.js';
+import { ROUTE, PLANE_START_MS, TARGET_MS } from '../lib/time.js';
 import { fmt, fmtInt, globalVars, kmToMiles } from '../lib/format.js';
 import { on } from '../lib/events.js';
 
@@ -31,6 +32,12 @@ export function initFlight() {
   setText(from, short(ROUTE.from));
   setText(to, short(ROUTE.to));
   setText(foot, fmt(FLIGHT.footnote, globalVars()));
+  // "Left Boulder Dec 12 · lands in Boulder Apr 9" (text from FLIGHT.dates; dates as seen in Rome).
+  const md = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.PLACES.rome.tz, month: 'short', day: 'numeric' });
+  setText(
+    document.getElementById('flight-dates'),
+    fmt(FLIGHT.dates, { from: short(ROUTE.from), to: short(ROUTE.to), start: md.format(PLANE_START_MS), end: md.format(TARGET_MS) }),
+  );
 
   let lastPct = -1;
   on('tick', ({ progress }) => {

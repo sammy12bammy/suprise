@@ -181,12 +181,13 @@ main {
   height: var(--len, 200vh);
   pointer-events: none; /* let taps reach the 3D canvas between content */
 }
+#intro { --len: 140vh; }
 #hero { --len: 165vh; }
 #flight { --len: 290vh; }
 #italy { --len: 300vh; }
 #moon { --len: 230vh; }
-#log { --len: 170vh; }
 #finale { --len: 150vh; }
+#home { --len: 240vh; }
 
 .stage {
   position: sticky;
@@ -213,7 +214,6 @@ main {
 .panel,
 .chip,
 .chips,
-.terminal,
 .clock,
 .moon-caption,
 .scroll-hint,
@@ -258,6 +258,26 @@ dialog { pointer-events: auto; }
   transform: none;
   transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   0 · Intro
+   ─────────────────────────────────────────────────────────────────────────── */
+.intro { display: grid; justify-items: center; max-width: none; }
+.intro__title {
+  font-size: clamp(3.2rem, 15vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fbf8ff;
+  text-shadow: 0 0 22px rgba(167, 139, 250, 0.7), 0 0 70px rgba(124, 58, 237, 0.6), 0 0 140px rgba(232, 121, 249, 0.25), 0 0 2px rgba(255, 255, 255, 0.6);
+  animation: intro-in 2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+@keyframes intro-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(8px); }
+}
+/* Opacity-only and backwards fill, so the hint keeps its centering transform and can still fade on scroll. */
+#intro-hint { animation: hint-in 1.2s ease 1.6s backwards; }
+@keyframes hint-in { from { opacity: 0; } }
 
 /* ───────────────────────────────────────────────────────────────────────────
    1 · Hero
@@ -332,6 +352,7 @@ dialog { pointer-events: auto; }
   transition: opacity 0.5s ease;
 }
 .scroll-hint.is-faded { opacity: 0; }
+.scroll-hint--alert-only:not(.is-alert) { display: none; }
 .scroll-hint.is-alert { color: var(--magenta-glow); font-weight: 600; }
 .scroll-hint__chev {
   width: 12px;
@@ -367,6 +388,8 @@ dialog { pointer-events: auto; }
   font-variant-numeric: tabular-nums;
 }
 .readout__togo { color: var(--purple-200); font-size: 0.95rem; }
+.readout--center { justify-self: center; text-align: center; width: min(100%, 25rem); }
+.readout__dates { color: var(--text-dim); font-size: 0.8rem; }
 .readout__status { color: var(--text); font-size: 0.95rem; }
 .readout__foot { color: var(--text-dim); font-size: 0.74rem; line-height: 1.45; margin-top: 0.2rem; }
 
@@ -521,86 +544,6 @@ dialog { pointer-events: auto; }
 .clocks__diff, .clocks__reunion, .landmarks__hint { text-shadow: 0 1px 2px rgba(10, 6, 18, 0.7), 0 2px 14px rgba(10, 6, 18, 0.85); }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   5 · Terminal
-   ─────────────────────────────────────────────────────────────────────────── */
-.terminal {
-  width: min(46rem, 100%);
-  text-align: left;
-  border-radius: 14px;
-  background: rgba(13, 7, 26, 0.94);
-  border: 1px solid rgba(167, 139, 250, 0.32);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5), 0 0 70px rgba(124, 58, 237, 0.22);
-  overflow: hidden;
-}
-.terminal__bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0.6rem 0.8rem;
-  background: rgba(46, 22, 92, 0.65);
-  border-bottom: 1px solid rgba(167, 139, 250, 0.18);
-}
-.terminal__dot { width: 11px; height: 11px; border-radius: 50%; background: #e879f9; }
-.terminal__dot:nth-child(2) { background: #a78bfa; }
-.terminal__dot:nth-child(3) { background: #6d28d9; }
-.terminal__title { flex: 1; text-align: center; margin-right: 40px; font-size: 0.75rem; color: var(--text-dim); }
-.terminal__out {
-  position: relative; /* offsetParent for the pager scroll */
-  height: clamp(13rem, 44vh, 26rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0.8rem 0.95rem 0.2rem;
-  font-size: clamp(0.74rem, 0.7rem + 0.2vw, 0.86rem);
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: #e9e2ff;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(167, 139, 250, 0.4) transparent;
-}
-.terminal__out:focus-visible { outline-offset: -3px; }
-.t-line { display: block; min-height: 1.55em; }
-.t-prompt { color: var(--purple-400); }
-.t-cmd { color: #fff; }
-.t-hash { color: #f0abfc; }
-.t-ref { color: #c4b5fd; }
-.t-head { color: #e879f9; font-weight: 700; }
-.t-tag { color: #fde68a; font-weight: 700; }
-.t-dim { color: var(--text-dim); }
-.t-err { color: #fda4af; }
-.t-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  vertical-align: text-bottom;
-  background: var(--magenta-glow);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-.terminal__form {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.95rem 0.8rem;
-  font-size: clamp(0.74rem, 0.7rem + 0.2vw, 0.86rem);
-}
-.terminal__prompt { color: var(--purple-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
-.terminal__input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: #fff;
-  caret-color: var(--magenta-glow);
-  font-size: max(16px, 1em); /* ≥16px stops iOS zooming on focus */
-  padding: 0.25rem 0;
-}
-.terminal__input:focus-visible { outline: none; }
-.terminal__input::placeholder { color: rgba(184, 169, 217, 0.45); }
-.terminal__form:focus-within { box-shadow: inset 0 1px 0 rgba(232, 121, 249, 0.35); }
-
-/* ───────────────────────────────────────────────────────────────────────────
    6 · Finale
    ─────────────────────────────────────────────────────────────────────────── */
 .finale {
@@ -635,6 +578,29 @@ dialog { pointer-events: auto; }
 }
 @keyframes fall { to { transform: translate3d(var(--x, 0), 110vh, 0) rotate(var(--r, 540deg)); } }
 
+.file-notice { display: none; }
+.is-file .file-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: var(--gutter);
+  text-align: center;
+  background: var(--bg-deep);
+  color: var(--purple-200);
+}
+.is-file .file-notice strong { color: #fff; }
+.is-file .file-notice code {
+  font: 600 1rem/1.4 var(--font-mono);
+  color: #fff;
+  background: rgba(124, 58, 237, 0.25);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+}
 .noscript { position: fixed; inset: auto 0 0 0; padding: 1rem; text-align: center; background: var(--bg-mid); z-index: 10; }
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -657,18 +623,10 @@ dialog { pointer-events: auto; }
   .readout { padding: 0.9rem 1rem 0.85rem; }
   .clock { padding: 0.75rem 0.8rem; }
   .clock__meta { font-size: 0.74rem; }
-  .terminal__out { padding: 0.7rem 0.75rem 0.2rem; }
-  .terminal__form { padding: 0.35rem 0.75rem 0.7rem; }
-}
-@media (max-width: 520px) {
-  /* Two-line prompt (very zsh) so the input gets the full width on phones. */
-  .terminal__form { flex-wrap: wrap; row-gap: 0.1rem; }
-  .terminal__prompt { max-width: 100%; flex-basis: 100%; }
 }
 @media (max-height: 640px) {
   .readout__foot { display: none; }
   .moon-caption__nerd { display: none; }
-  .terminal__out { height: clamp(10rem, 38vh, 20rem); }
 }
 @media (max-width: 899px) {
   .stage--moon .clocks { max-width: none; }
@@ -683,12 +641,13 @@ dialog { pointer-events: auto; }
 .no-webgl .sky { display: block; }
 .no-webgl .moon-svg { display: block; }
 .no-webgl .landmarks__hint .pulse-dot { display: none; }
+.no-webgl #intro,
 .no-webgl #hero { --len: 100vh; }
 .no-webgl #flight,
 .no-webgl #italy,
 .no-webgl #moon { --len: 140vh; }
-.no-webgl #log,
-.no-webgl #finale { --len: 120vh; }
+.no-webgl #finale,
+.no-webgl #home { --len: 120vh; }
 /* Without a 3D scene in the middle, keep each stage's content together. */
 .no-webgl .stage--split,
 .no-webgl .stage--moon {
@@ -707,9 +666,9 @@ dialog { pointer-events: auto; }
    Reduced motion: no constant motion, no slides. Fades only.
    ─────────────────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .js .reveal, .js .reveal.is-shown { transform: none; }
-  .scroll-hint__chev, .pulse-dot, .t-caret { animation: none !important; }
+  .scroll-hint__chev, .pulse-dot { animation: none !important; }
   .countdown.is-final-hour .countdown__num { animation: none; }
   .confetti { display: none; }
 }
