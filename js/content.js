@@ -170,4 +170,9 @@ export const FINALE = {
   },
 };
 
+// Return visits open on the finale (RETURN_TO_FINALE in config.js); this button sits under it.
+export const RETURN = {
+  replay: '↑ Start from the beginning',
+};
+
 // (The no-JavaScript message lives in index.html, since content.js can't run without JS.)

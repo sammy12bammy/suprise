@@ -44,6 +44,13 @@ Other things worth checking:
 - **Reduced motion**: turn on your OS's "Reduce motion" setting. The camera then cuts to one still view per section with no flights, spin, twinkle, fireworks, or auto-typing.
 - **No WebGL**: launch Chrome with `--disable-3d-apis` (or set `webgl.disabled` to true in Firefox's `about:config`). The page falls back to a styled text version where the countdown, clocks, an SVG moon phase, landmark notes, and the finale (with CSS confetti) all still work.
 
+## Return visits
+
+Once she has scrolled to the finale, her browser remembers it (one `localStorage` flag, on that device only, and nothing is sent anywhere). After that, opening the link again lands straight on the finale card, with a "↑ Start from the beginning" button under it. Reloading or pressing Back doesn't trigger the jump. A different device, a private window, or cleared site data starts from the top.
+
+- Change the behaviour with `RETURN_TO_FINALE` in `js/config.js`: `'always'` (the default), `'after'` (only once the countdown has hit zero), or `'never'`.
+- Your own browser remembers your visits too. Add `?fresh` to the URL (e.g. `…/suprise/?fresh`) to reset it. Send her the plain link.
+
 ## Things to fill in (`grep -R "TODO" js`)
 
 - [ ] **Names** in `js/config.js`: `HIS_NAME`, `HER_NAME`. While they still start with `TODO`, the site shows "boyfriend" / "you" so nothing looks broken.

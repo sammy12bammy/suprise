@@ -29,6 +29,14 @@ export const CONFIG = {
 
   // The Italian end of the flight arc ('rome' or 'florence'). Both cities still get pins.
   ARC_DESTINATION: 'florence',
+
+  // Coming back: once she has scrolled to the finale, her browser remembers it
+  // (on that device only), and later visits open straight on the finale.
+  //   'always' → every later visit jumps to the finale
+  //   'after'  → only once the countdown has hit zero (before that, the full journey again)
+  //   'never'  → always start from the beginning
+  // Testing: add ?fresh to the URL to forget the visit and start over.
+  RETURN_TO_FINALE: 'always',
 };
 
 /** Returns `value`, or `fallback` while the value is still a "TODO…" placeholder. */

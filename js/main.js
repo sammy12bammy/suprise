@@ -9,6 +9,7 @@ import * as CONTENT from './content.js';
 import { fmt, globalVars } from './lib/format.js';
 import { now, remainingMs, planeProgress } from './lib/time.js';
 import { emit } from './lib/events.js';
+import { shouldReturnToFinale, rememberFinaleSeen } from './lib/visits.js';
 import { Chapters } from './scroll.js';
 import { initCountdown } from './ui/countdown.js';
 import { initFlight } from './ui/flight.js';
@@ -42,7 +43,17 @@ initFinale({ reduced: isReduced, hasWebGL: () => hasGL });
 
 // ── 3. Chapters / scroll (also drives reveals when there's no WebGL) ───────
 const chapters = new Chapters(document.querySelectorAll('.chapter'));
-chapters.onChange((id) => emit('chapter', { id }));
+chapters.onChange((id) => {
+  if (id === 'finale' || id === 'home') rememberFinaleSeen();
+  emit('chapter', { id });
+});
+
+// Coming back? Open straight on the finale (see RETURN_TO_FINALE in config.js).
+if (shouldReturnToFinale({ done: remainingMs() <= 0 })) {
+  root.classList.add('is-returning');
+  window.scrollTo(0, chapters.px('finale', 0.25));
+}
+document.getElementById('replay')?.addEventListener('click', () => window.scrollTo(0, 0));
 const hints = [...document.querySelectorAll('.scroll-hint[data-hint-for]')];
 function onScrollFrame() {
   chapters.update(window.scrollY);

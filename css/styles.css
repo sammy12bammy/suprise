@@ -480,6 +480,8 @@ dialog { pointer-events: auto; }
   box-shadow: 0 0 22px rgba(167, 139, 250, 0.45);
 }
 .chip--mono { font-family: var(--font-mono); font-size: 0.85rem; }
+.replay { display: none; }
+.is-returning .replay { display: inline-flex; }
 
 /* Note card */
 .note {
